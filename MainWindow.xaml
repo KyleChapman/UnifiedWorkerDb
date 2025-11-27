@@ -1,0 +1,137 @@
+﻿<Window x:Class="UnifiedWorkerDb.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UnifiedWorkerDb"
+        mc:Ignorable="d"
+        Title="Unified Pay Calculator" Height="500" Width="400" Icon="/Resources/kicon08.png" WindowStartupLocation="CenterScreen" MinWidth="400" MinHeight="480" Loaded="OnLoad">
+    <Grid>
+
+        <!-- RowDefinitions for the outer Grid tag. -->
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="35"/>
+            <RowDefinition Height="35"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Row 0: The TabControl including all tabs. -->
+        <TabControl>
+            <!-- Payroll Entry tab: Things from assignment 1's main form. -->
+            <TabItem Header="Payroll _Entry" ToolTip="Enter new workers">
+
+                <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="30"/>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="1*"/>
+                    <RowDefinition Height="30"/>
+                        <RowDefinition Height="2*"/>
+                        <RowDefinition Height="2*"/>
+                </Grid.RowDefinitions>
+
+                    <!-- Row 0 Controls -->
+                    <RadioButton x:Name="rdoPiecework" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Piecework Worker" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="Check if entering a piecework worker" Checked="RadioChanged" />
+                    <RadioButton x:Name="rdoSalaried" Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="2" Content="Salaried Worker" HorizontalAlignment="Center" VerticalAlignment="Center"  ToolTip="Check if entering a salaried worker" Checked="RadioChanged"/>
+                    <RadioButton x:Name="rdoHourly" Grid.Row="0" Grid.Column="4" Grid.ColumnSpan="2" Content="Hourly Worker" HorizontalAlignment="Center" VerticalAlignment="Center"  ToolTip="Check if entering an hourly worker" Checked="RadioChanged"/>
+
+                    <!-- Row 1 Controls -->
+                <Label Content="Worker's _Name:" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Row="1" Grid.ColumnSpan="3" Margin="5,5,5,5" FontSize="16" Target="{Binding ElementName=txtName, Mode=OneWay}" TabIndex="0"/>
+                <TextBox x:Name="txtName" Grid.Row="1" Grid.Column="3" Margin="5" TextWrapping="Wrap" VerticalAlignment="Center" Grid.ColumnSpan="3" FontSize="16" TabIndex="1" ToolTip="Enter the worker's name" TextChanged="TextBoxEdited"/>
+
+                <!-- Row 2 Controls -->
+                    <Label x:Name="lblNameError" Grid.Row="2" Grid.ColumnSpan="6" HorizontalContentAlignment="Right" Foreground="#FFC50000" />
+
+                    <!-- Row 3/4 Controls -->
+                    <Label x:Name="lblMessages" Content="_Messages Sent:" HorizontalAlignment="Right" Margin="5,5,5,5" Grid.Row="3" VerticalAlignment="Center" Grid.ColumnSpan="3" FontSize="16" Target="{Binding ElementName=txtMessages, Mode=OneWay}" TabIndex="2" Grid.RowSpan="2"  Visibility="Hidden"/>
+                    <TextBox x:Name="txtMessages" Grid.Column="3" Grid.ColumnSpan="3" Margin="5,5,5,5" Grid.Row="3" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="16" TabIndex="3" ToolTip="Enter the worker's number of messages sent" TextChanged="TextBoxEdited" Grid.RowSpan="2" Visibility="Hidden"/>
+                    
+                <Label x:Name="lblSalary" Content="Annual _Salary:" HorizontalAlignment="Right" Margin="5,5,5,5" Grid.Row="3" VerticalAlignment="Center" Grid.ColumnSpan="3" FontSize="16" Target="{Binding ElementName=txtSalary, Mode=OneWay}" TabIndex="2" Grid.RowSpan="2"/>
+                    <TextBox x:Name="txtSalary" Grid.Column="3" Grid.ColumnSpan="3" Margin="5,5,5,5" Grid.Row="3" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="16" TabIndex="3" ToolTip="Enter the worker's annual salary" TextChanged="TextBoxEdited" Grid.RowSpan="2"/>
+
+                    <Label x:Name="lblRate" Content="Hourly Pay _Rate:" HorizontalAlignment="Right" Margin="5,5,5,5" Grid.Row="3" VerticalAlignment="Center" Grid.ColumnSpan="3" FontSize="16" Target="{Binding ElementName=txtRate, Mode=OneWay}" TabIndex="2" Visibility="Hidden"/>
+                    <TextBox x:Name="txtRate" Grid.Column="3" Grid.ColumnSpan="3" Margin="5,5,5,5" Grid.Row="3" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="16" TabIndex="3" ToolTip="Enter the worker's hourly pay rate" TextChanged="TextBoxEdited" Visibility="Hidden"/>
+
+                    <Label x:Name="lblHours" Content="_Hours Worked:" HorizontalAlignment="Right" Margin="5,5,5,5" Grid.Row="4" VerticalAlignment="Center" Grid.ColumnSpan="3" FontSize="16" Target="{Binding ElementName=txtHours, Mode=OneWay}" TabIndex="2" Visibility="Hidden"/>
+                    <TextBox x:Name="txtHours" Grid.Column="3" Grid.ColumnSpan="3" Margin="5,5,5,5" Grid.Row="4" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="16" TabIndex="3" ToolTip="Enter the worker's number of messages sent" TextChanged="TextBoxEdited" Visibility="Hidden"/>
+
+                    <!-- Row 5 Controls-->
+                    <Label x:Name="lblPayValueError" Grid.Row="5" Grid.ColumnSpan="6" HorizontalContentAlignment="Right" Foreground="#FFC50000" />
+
+                    <!-- Row 6 Controls -->
+                <Label Content="This Worker's _Pay:" Margin="5,5,5,5" Grid.Row="6" VerticalAlignment="Center" Grid.ColumnSpan="3" HorizontalAlignment="Right" FontSize="16" Target="{Binding ElementName=txtPay, Mode=OneWay}" TabIndex="4"/>
+                <TextBox x:Name="txtPay" Grid.Column="3" Grid.ColumnSpan="3" Margin="5,5,5,5" Grid.Row="6" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="16" IsReadOnly="True" Background="#FFEFEFEF" TabIndex="5" ToolTip="Displays the worker's calculated pay"/>
+
+                <!-- Row 7 Controls -->
+                <Button x:Name="btnCalculate" Grid.Column="1" Content="_Calculate" Margin="5,5,5,5" Grid.Row="7" FontSize="16" IsDefault="True" TabIndex="6" ToolTip="Click to calculate this worker's pay" Click="CalculateClick" Grid.ColumnSpan="2"/>
+                <Button x:Name="btnClear" Grid.Column="3" Content="C_lear" Margin="5,5,5,5" Grid.Row="7" FontSize="16" IsCancel="True" TabIndex="8" ToolTip="Click to clear all fields" Click="ClearClick" Grid.ColumnSpan="2"/>
+                  
+                </Grid>
+            </TabItem>
+
+        <!-- Summary tab: Contains the summary things. -->
+            <TabItem Header="_Summary" ToolTip="View summary data" GotFocus="SummaryFocus">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition MinWidth="240" Width="2*" MaxWidth="260"/>
+                        <ColumnDefinition MinWidth="80" Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions >
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+
+                    <!-- Row 0 Controls -->
+                    <Label Content="Number of _worker entries:" Margin="5" VerticalAlignment="Center" FontSize="18" HorizontalAlignment="Right" Grid.Column="0" Target="{Binding ElementName=txtTotalWorkers, Mode=OneWay}"/>
+                    <TextBox x:Name="txtTotalWorkers" Margin="5" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="18" ToolTip="Displays the number of workers" Grid.Column="1" IsReadOnly="True"/>
+
+                    <!-- Row 1 Controls -->
+                    <Label Content="Average _salary:" Margin="5" VerticalAlignment="Center" FontSize="18" HorizontalAlignment="Right" Grid.Column="0" Target="{Binding ElementName=txtAverageSalary, Mode=OneWay}" Grid.Row="1"/>
+                    <TextBox x:Name="txtAverageSalary" Margin="5" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="18" ToolTip="Displays the total hours worked" Grid.Row="1" Grid.Column="1" IsReadOnly="True"/>
+
+                    <!-- Row 2 Controls -->
+                    <Label Content="Total _pay:" Margin="5" VerticalAlignment="Center" FontSize="18" HorizontalAlignment="Right" Grid.Column="0" Target="{Binding ElementName=txtTotalPay, Mode=OneWay}" Grid.Row="2"/>
+                    <TextBox x:Name="txtTotalPay" Margin="5" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="18" ToolTip="Displays the total pay among all workers" Grid.Row="2" Grid.Column="1" IsReadOnly="True"/>
+
+                    <!-- Row 3 Controls -->
+                    <Label Content="_Average pay:" Margin="5" FontSize="18" Grid.Column="0" Target="{Binding ElementName=txtAveragePay, Mode=OneWay}" Grid.Row="3" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtAveragePay" Margin="5" TextWrapping="Wrap" FontSize="18" ToolTip="Displays the average pay among all workers" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" IsReadOnly="True"/>
+
+                </Grid>
+
+            </TabItem>
+            
+            <!-- The employee list tab: the only new thing you need in terms of design for Assignment 3. -->
+            <TabItem Header="Employee _List" ToolTip="View the list of employees" GotFocus="EmployeeListFocus">
+
+                    <ListView x:Name="lvwEmployees" />
+                
+            </TabItem>
+            
+        </TabControl>
+
+        <!-- Row 1 controls: an exit button. -->
+        <Button x:Name="btnExit" Content="E_xit" Grid.Row="1" Margin="5" ToolTip="Click to exit the application" Width="100" HorizontalAlignment="Right" Click="ExitClick"/>
+
+        <!-- Row 2 controls: a status bar. -->
+        <StatusBar Grid.Row="2" >
+            <StatusBarItem x:Name="stbTime" Content="Time"/>
+            <StatusBarItem x:Name="stbMessage" Content="Message"/>
+        </StatusBar>
+
+    </Grid>
+</Window>
